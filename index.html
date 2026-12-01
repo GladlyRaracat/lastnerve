@@ -232,8 +232,8 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
   <p class="cta-head">Limited Time Offer</p>
   <p class="cta-offer">Get a FREE Reset Screening, for a limited time</p>
   <p class="cta-sub">2 minutes, no card.</p>
-  <a class="btn primary js-screen" href="#join">Start Reset Screening</a>
-  <p class="cta-fine">Normally $15. Every cash-pay family that screens as a fit by <span class="js-deadline">Dec. 31</span> is entered to win 1 of 2 free Resets. <a href="/terms.html#giveaway">Rules</a>. Now enrolling in 9 states. <a href="#about">See if yours is one &rarr;</a><br>Not ready for that? <a class="js-freeplan" href="#join">Send me the free plan</a>.</p>
+  <a class="btn primary js-screen" href="/go/screening.html">Start free screening</a>
+  <p class="cta-fine">Normally $15. Every cash-pay family that screens as a fit by <span class="js-deadline">Dec. 31</span> is entered to win 1 of 2 free Resets.<br>Not ready for that? <a class="js-freeplan" href="/go/free-plan.html">Or get the free plan</a>.</p>
 </div>
 </div>
 
@@ -264,7 +264,7 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
         <p>Playing dead delays the thing he'd rather skip. Every minute the flop buys is a minute it worked, so the flop comes back tomorrow.</p>
         <p class="label">The play</p>
         <p>A heads-up before the ask, a smaller first step, and a reason to get moving that beats stalling.</p>
-        <a class="more js-freeplan" href="#join">Get the free Leaving the House plan &rarr;</a>
+        <a class="more js-freeplan" href="/go/free-plan.html">Get the free Leaving the House plan &rarr;</a>
       </div>
       <div class="creature">
         <div class="who">The <span>T-Rex</span></div>
@@ -273,7 +273,7 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
         <p>Two things at once. He's truly hungry, and roaring has a track record of getting the good snack. Fix only one and the roar stays.</p>
         <p class="label">The play</p>
         <p>Get ahead of the hunger on a schedule, then teach an ask that works better than the roar does.</p>
-        <a class="more js-screen" href="#join">Get a free screening &rarr;</a>
+        <a class="more js-screen" href="/go/screening.html">Get a free screening &rarr;</a>
       </div>
       <div class="creature">
         <div class="who">The <span>Dog</span></div>
@@ -282,7 +282,7 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
         <p>To you it's a problem. To him it's the best ten minutes of his day, and you're the one who keeps showing up to play.</p>
         <p class="label">The play</p>
         <p>Stop being the other team, and give him a replacement behavior: a better way to start the game with you.</p>
-        <a class="more js-screen" href="#join">Get a free screening &rarr;</a>
+        <a class="more js-screen" href="/go/screening.html">Get a free screening &rarr;</a>
       </div>
       <div class="creature">
         <div class="who">The <span>Kitten</span></div>
@@ -291,7 +291,7 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
         <p>Potty training stalls when the plan depends on the prize. Timing, routine, and what happens right after matter more than the sticker.</p>
         <p class="label">The play</p>
         <p>A schedule built around your kid's actual day, and a clear answer for hits and for misses.</p>
-        <a class="more js-screen" href="#join">Get a free screening &rarr;</a>
+        <a class="more js-screen" href="/go/screening.html">Get a free screening &rarr;</a>
       </div>
       <div class="creature">
         <div class="who">The <span>Raccoon</span></div>
@@ -300,7 +300,7 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
         <p>Hold out for fifteen minutes and then give in, and you've taught him that sixteen is the number. Sometimes-yes is stronger than always-yes.</p>
         <p class="label">The play</p>
         <p>Decide the answer before the raid starts, say it once, and make the rule the same on night one and night ten.</p>
-        <a class="more js-screen" href="#join">Get a free screening &rarr;</a>
+        <a class="more js-screen" href="/go/screening.html">Get a free screening &rarr;</a>
       </div>
     </div>
     <p class="fine" style="margin-top:16px">Educational parody and general information. Your kid's reasons may be different, which is what the screening and the Reset are for.</p>
@@ -409,8 +409,8 @@ footer{padding-block:24px 48px;font-size:.85rem;color:var(--muted);display:flex;
     <p>If your family is a fit, we move straight into scheduling. Every cash-pay family that screens as a fit by <span class="js-deadline">Dec. 31</span> is entered in a drawing for 1 of 2 free Resets (<a href="/terms.html#giveaway" style="color:var(--glow)">rules</a>). The Reset is otherwise $249, in two installments of $124.50. If we're not a fit, I'll send the resources and referrals I think will actually help.</p>
     <p>Not ready for that? Take the free Leaving the House plan. One page, built for the fridge.</p>
     <div class="cta-row">
-      <a class="btn primary js-screen" href="#join">Get a free screening</a>
-      <a class="btn ghost js-freeplan" href="#join">Send me the free plan</a>
+      <a class="btn primary js-screen" href="/go/screening.html">Get a free screening</a>
+      <a class="btn ghost js-freeplan" href="/go/free-plan.html">Send me the free plan</a>
     </div>
     <p class="fine js-status" style="color:var(--bg);opacity:.7"></p>
   </div>
@@ -454,7 +454,7 @@ document.querySelectorAll(".js-deadline").forEach(el=>{ el.textContent = GIVEAWA
   const status = document.querySelector(".js-status");
   function wire(sel, url, label){
     document.querySelectorAll(sel).forEach(a=>{
-      if(url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+      if(url){ a.href = url; if(/^https?:/.test(url)){ a.target = "_blank"; a.rel = "noopener"; } }   // same-site links (the /go/ counters) stay in this tab so in-app browsers do not drop them
       else{
         a.setAttribute("aria-disabled","true");
         a.addEventListener("click", e=>{ e.preventDefault();
